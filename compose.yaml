@@ -136,6 +136,17 @@ services:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     restart: unless-stopped
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    networks:
+      - homelab
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    volumes:
+      - adguardhome:/opt/adguardhome
+    restart: unless-stopped
 
 volumes:
   caddy:
@@ -145,6 +156,7 @@ volumes:
   filebrowser:
   harmon:
   gitea:
+  adguardhome:
 
 networks:
   homelab:

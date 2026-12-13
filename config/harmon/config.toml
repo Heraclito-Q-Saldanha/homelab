@@ -6,3 +6,23 @@ file_path = "/data/files"
 public_https_address = "harmon.remote.alvorada.me"
 public_ipv4_address = "0.0.0.0"
 public_ipv6_address = "::"
+
+[[ice_servers]]
+urls = ["stun:stun.relay.metered.ca:80"]
+username = "4df9d2602663b677068852e1"
+credential = "2S2CTpGyYmbeddAQ"
+
+[[ice_servers]]
+urls = ["turn:standard.relay.metered.ca:80"]
+username = "4df9d2602663b677068852e1"
+credential = "2S2CTpGyYmbeddAQ"
+
+[[ice_servers]]
+urls = ["turn:standard.relay.metered.ca:80?transport=tcp"]
+username = "4df9d2602663b677068852e1"
+credential = "2S2CTpGyYmbeddAQ"
+
+[[ice_servers]]
+urls = ["turn:standard.relay.metered.ca:443"]
+username = "4df9d2602663b677068852e1"
+credential = "2S2CTpGyYmbeddAQ"

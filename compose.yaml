@@ -126,11 +126,13 @@ services:
       - "2222:22"
     environment:
       - GITEA__server__HTTP_PORT=4343
+      - GITEA__repository__ROOT=/data/repositories
     env_file:
       - path: .env
         required: true
     volumes:
       - gitea:/data
+      - ./data/repositories:/data/repositories
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     restart: unless-stopped

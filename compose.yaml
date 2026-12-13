@@ -16,18 +16,6 @@ services:
       - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile
       - ./config/caddy/extras:/etc/caddy/extras
     restart: unless-stopped
-  rathole:
-    image: rapiz1/rathole
-    container_name: rathole
-    command: --client /etc/rathole/client.toml
-    networks:
-      - homelab
-    env_file:
-      - path: .env
-        required: true
-    volumes:
-      - ./config/rathole/client.toml:/etc/rathole/client.toml
-    restart: unless-stopped
   samba:
     image: dockurr/samba
     container_name: samba

@@ -16,6 +16,15 @@ services:
       - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile
       - ./config/caddy/extras:/etc/caddy/extras
     restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN}
+    networks:
+      - homelab
+    environment:
+      - CLOUDFLARED_TUNNEL_TOKEN=${CLOUDFLARED_TUNNEL_TOKEN}
+    restart: unless-stopped
   samba:
     image: dockurr/samba
     container_name: samba

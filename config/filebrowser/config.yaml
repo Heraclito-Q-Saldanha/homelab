@@ -1,0 +1,13 @@
+http:
+  port: 7474
+  baseURL: "/"
+server:
+  logging:
+    - levels: "info|error|warning"
+  sources:
+    - path: "/data"
+auth:
+  methods:
+    password:
+      enabled: true
+      minLength: 5

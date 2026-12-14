@@ -39,18 +39,17 @@ services:
       - ./data:/shared
     restart: unless-stopped
   filebrowser:
-    image: filebrowser/filebrowser:latest
+    image: ghcr.io/gtsteffaniak/filebrowser:stable
     container_name: filebrowser
-    command: --config /config/settings.json --address 0.0.0.0
     networks:
       - homelab
     env_file:
       - path: .env
         required: true
     volumes:
-      - filebrowser:/config
       - ./data:/data
-      - ./config/filebrowser/settings.json:/config/settings.json
+      - ./config/filebrowser/config.yaml:/home/filebrowser/data/config.yaml:ro
+      - filebrowser:/home/filebrowser/data
     restart: unless-stopped
   silverbullet:
     image: ghcr.io/silverbulletmd/silverbullet
